@@ -1,0 +1,326 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  body {
+    background-color: #121212;
+    color: #F5F5F5;
+  }
+  
+  .encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: #1A1A1A;
+    border-bottom: 2px solid #FF5722;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  
+  .logo span {
+    color: #FF5722;
+  }
+  
+  .btn-carrito-nav {
+    background-color: #FF5722;
+    color: #FFFFFF;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  
+  .btn-carrito-nav:hover {
+    transform: scale(1.05);
+  }
+  
+  .hero {
+    text-align: center;
+    padding: 3rem 5%;
+    background: linear-gradient(135deg, #1E1E1E 0%, #2A1610 100%);
+  }
+  
+  .hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    color: #FFC107;
+  }
+  
+  .hero p {
+    color: #CCCCCC;
+  }
+  
+  /* Buscador */
+  .buscador-contenedor {
+    padding: 1.2rem 5% 0;
+    display: flex;
+    justify-content: center;
+  }
+  
+  #inputBuscador {
+    width: 100%;
+    max-width: 500px;
+    padding: 0.75rem 1.2rem;
+    border-radius: 25px;
+    border: 1px solid #333333;
+    background-color: #1E1E1E;
+    color: #FFFFFF;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  
+  #inputBuscador:focus {
+    border-color: #FF5722;
+  }
+  
+  .filtros {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    padding: 1.5rem 5%;
+    flex-wrap: wrap;
+  }
+  
+  .btn-filtro {
+    background-color: #242424;
+    color: #FFFFFF;
+    border: 1px solid #333333;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  
+  .btn-filtro.activo, .btn-filtro:hover {
+    background-color: #FF5722;
+    border-color: #FF5722;
+  }
+  
+  .contenedor-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 5% 4rem;
+  }
+  
+  .tarjeta-producto {
+    background-color: #1E1E1E;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #2C2C2C;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .tarjeta-producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+  
+  .info-producto {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  
+  .info-producto h3 {
+    font-size: 1.15rem;
+  }
+  
+  .descripcion {
+    font-size: 0.85rem;
+    color: #AAAAAA;
+  }
+  
+  .precio {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #FFC107;
+  }
+  
+  .selector-opcion {
+    background-color: #2A2A2A;
+    color: #FFFFFF;
+    border: 1px solid #444444;
+    padding: 0.4rem;
+    border-radius: 6px;
+  }
+  
+  .btn-agregar {
+    background-color: #FF5722;
+    color: #FFFFFF;
+    border: none;
+    padding: 0.7rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 0.4rem;
+  }
+  
+  .btn-agregar:hover {
+    background-color: #E64A19;
+  }
+  
+  /* Carrito Lateral */
+  .panel-carrito {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    max-width: 380px;
+    height: 100vh;
+    background-color: #1A1A1A;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s ease;
+    border-left: 2px solid #FF5722;
+  }
+  
+  .panel-carrito.abierto {
+    right: 0;
+  }
+  
+  .carrito-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #333333;
+  }
+  
+  .btn-cerrar {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+  
+  .carrito-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .item-carrito {
+    background-color: #252525;
+    padding: 0.8rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .btn-eliminar {
+    background-color: #D32F2F;
+    color: #FFFFFF;
+    border: none;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .carrito-datos {
+    padding: 0.8rem 1rem;
+    background-color: #202020;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-top: 1px solid #333333;
+  }
+  
+  .carrito-datos input, .carrito-datos select {
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #444444;
+    background-color: #2A2A2A;
+    color: #FFFFFF;
+  }
+  
+  .carrito-pie {
+    padding: 1rem;
+    background-color: #141414;
+    border-top: 1px solid #333333;
+  }
+  
+  .desglose-fila {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #BBBBBB;
+    margin-bottom: 0.3rem;
+  }
+  
+  .total-fila {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+  
+  .btn-whatsapp {
+    width: 100%;
+    background-color: #25D366;
+    color: #000000;
+    border: none;
+    padding: 0.9rem;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  
+  .fondo-oscuro {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 150;
+  }
+  
+  .fondo-oscuro.activo {
+    display: block;
+  }
+  
+  /* Notificación Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: #25D366;
+    color: #000000;
+    font-weight: bold;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    z-index: 300;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+  
+  .toast.mostrar {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }

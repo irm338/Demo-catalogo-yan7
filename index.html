@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brava Burger - Menú Digital</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="logo">🔥 BRAVA <span>BURGER</span></div>
+    <button id="btnAbrirCarrito" class="btn-carrito-nav">
+      🛒 Pedido (<span id="contadorCarrito">0</span>)
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>Sabor brutal directo a tu mesa</h1>
+    <p>Elige tus favoritos, personaliza tu orden y pídelo por WhatsApp en segundos.</p>
+  </section>
+
+  <div class="buscador-contenedor">
+    <input type="text" id="inputBuscador" placeholder="🔍 Buscar hamburguesa, combo, bebida...">
+  </div>
+
+  <nav class="filtros" id="contenedorFiltros">
+    <button class="btn-filtro activo" data-categoria="todos">Todos</button>
+    <button class="btn-filtro" data-categoria="hamburguesas">Hamburguesas</button>
+    <button class="btn-filtro" data-categoria="combos">Combos</button>
+    <button class="btn-filtro" data-categoria="bebidas">Bebidas</button>
+  </nav>
+
+  <main class="contenedor-productos" id="listaProductos">
+    <!-- Los productos se cargan desde JS -->
+  </main>
+
+  <!-- Panel lateral del carrito -->
+  <aside class="panel-carrito" id="panelCarrito">
+    <div class="carrito-cabecera">
+      <h2>Tu Pedido</h2>
+      <button id="btnCerrarCarrito" class="btn-cerrar">✕</button>
+    </div>
+
+    <div class="carrito-items" id="itemsCarrito">
+      <p class="mensaje-vacio">Aún no agregas productos.</p>
+    </div>
+
+    <div class="carrito-datos">
+      <input type="text" id="nombreCliente" placeholder="Tu nombre" required>
+      <select id="tipoEntrega">
+        <option value="Domicilio">Envío a domicilio</option>
+        <option value="Recoger en local">Recoger en local</option>
+      </select>
+      <input type="text" id="direccionCliente" placeholder="Dirección exacta (si es domicilio)">
+      <select id="metodoPago">
+        <option value="Efectivo">Pago en Efectivo</option>
+        <option value="Transferencia">Transferencia Bancaria</option>
+      </select>
+    </div>
+
+    <div class="carrito-pie">
+      <div class="desglose-fila">
+        <span>Subtotal:</span>
+        <span id="subtotalCarrito">Q0.00</span>
+      </div>
+      <div class="desglose-fila">
+        <span>Envío:</span>
+        <span id="costoEnvio">Q15.00</span>
+      </div>
+      <div class="total-fila">
+        <span>Total a pagar:</span>
+        <strong id="totalCarrito">Q0.00</strong>
+      </div>
+      <button id="btnEnviarWhatsapp" class="btn-whatsapp">
+        📲 Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <div class="fondo-oscuro" id="fondoOscuro"></div>
+  <div id="notificacionToast" class="toast">✅ Agregado al pedido</div>
+
+  <script src="productos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
